@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Shopping List</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="phone-frame">
+        <header>
+            <div class="header-top">
+                <h1>My List</h1>
+                <div class="actions">
+                    <button id="clear-all-btn" class="text-btn">Clear All</button>
+                    <div class="profile-pic">MS</div>
+                </div>
+            </div>
+
+            <div class="progress-overview" id="category-filter">
+                <button class="category-bubble active" data-filter="all">All Items</button>
+                <button class="category-bubble" data-filter="produce">🥦 Produce</button>
+                <button class="category-bubble" data-filter="dairy">🥛 Dairy</button>
+                <button class="category-bubble" data-filter="meat">🥩 Meat</button>
+                <button class="category-bubble" data-filter="pantry">🥫 Pantry</button>
+                <button class="category-bubble" data-filter="bakery">🥖 Bakery</button>
+                <button class="category-bubble" data-filter="frozen">❄️ Frozen</button>
+                <button class="category-bubble" data-filter="household">🏠 Household</button>
+                <button class="category-bubble" data-filter="other">📦 Other</button>
+            </div>
+        </header>
+
+        <div class="content-scroll" id="list-container">
+            <!-- Dynamic Content handles by app.js -->
+            <div class="empty-state" id="empty-state" style="display: none;">
+                <div class="empty-icon">📝</div>
+                <h3>Your list is empty</h3>
+                <p>Tap the + button to add items</p>
+            </div>
+        </div>
+
+        <button class="fab" id="add-btn" aria-label="Add Item">+</button>
+    </div>
+
+    <!-- Modal for Adding/Editing Items -->
+    <div class="modal-overlay" id="item-modal">
+        <div class="modal-content">
+            <h2 id="modal-title">Add New Item</h2>
+
+            <form id="item-form">
+                <input type="hidden" id="item-id">
+
+                <div class="form-group">
+                    <label for="item-name">Item Name</label>
+                    <input type="text" id="item-name" placeholder="E.g., Apples" required autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label for="item-detail">Details (Optional)</label>
+                    <input type="text" id="item-detail" placeholder="E.g., 1kg / Red" autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label>Category</label>
+                    <div class="category-grid" id="modal-categories">
+                        <!-- Filled by JS or static HTML -->
+                        <label class="cat-option"><input type="radio" name="category" value="produce" checked><span>🥦
+                                Produce</span></label>
+                        <label class="cat-option"><input type="radio" name="category" value="dairy"><span>🥛
+                                Dairy</span></label>
+                        <label class="cat-option"><input type="radio" name="category" value="meat"><span>🥩
+                                Meat</span></label>
+                        <label class="cat-option"><input type="radio" name="category" value="pantry"><span>🥫
+                                Pantry</span></label>
+                        <label class="cat-option"><input type="radio" name="category" value="bakery"><span>🥖
+                                Bakery</span></label>
+                        <label class="cat-option"><input type="radio" name="category" value="frozen"><span>❄️
+                                Frozen</span></label>
+                        <label class="cat-option"><input type="radio" name="category" value="household"><span>🏠
+                                Home</span></label>
+                        <label class="cat-option"><input type="radio" name="category" value="other"><span>📦
+                                Other</span></label>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" id="cancel-btn">Cancel</button>
+                    <button type="submit" class="btn-save" id="save-btn">Save Item</button>
+                </div>
+
+                <button type="button" class="btn-delete" id="delete-btn" style="display: none;">Delete Item</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

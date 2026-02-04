@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Category - Shopping List</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #F3F4F6;
+            --text-main: #1F2937;
+            --card-white: #FFFFFF;
+            --primary: #4F46E5;
+            --secondary: #6366F1;
+
+            --cat-produce: #D1FAE5;
+            --text-produce: #065F46;
+
+            --cat-dairy: #DBEAFE;
+            --text-dairy: #1E40AF;
+
+            --cat-pantry: #FEF3C7;
+            --text-pantry: #92400E;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        .phone-frame {
+            width: 100%;
+            max-width: 420px;
+            background-color: #fff;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        /* Top Nav */
+        header {
+            padding: 24px;
+            background: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid #eee;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .profile-pic {
+            width: 40px;
+            height: 40px;
+            background-color: #E0E7FF;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        /* Progress Area */
+        .progress-overview {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            scrollbar-width: none;
+        }
+
+        .category-bubble {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            background: #F3F4F6;
+            color: #6B7280;
+            border: 1px solid transparent;
+        }
+
+        .category-bubble.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        /* Main List */
+        .content-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            padding-bottom: 100px;
+        }
+
+        .category-section {
+            margin-bottom: 24px;
+        }
+
+        .cat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .cat-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #374151;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cat-count {
+            background: #E5E7EB;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            color: #4B5563;
+        }
+
+        .task-card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+            border: 1px solid #F3F4F6;
+            transition: transform 0.1s;
+        }
+
+        .task-card:active {
+            transform: scale(0.98);
+        }
+
+        .icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-right: 16px;
+        }
+
+        /* Category specific colors */
+        .cat-produce .icon-box {
+            background: var(--cat-produce);
+        }
+
+        .cat-produce .task-name {
+            color: var(--text-produce);
+        }
+
+        .cat-dairy .icon-box {
+            background: var(--cat-dairy);
+        }
+
+        .cat-dairy .task-name {
+            color: var(--text-dairy);
+        }
+
+        .cat-pantry .icon-box {
+            background: var(--cat-pantry);
+        }
+
+        .cat-pantry .task-name {
+            color: var(--text-pantry);
+        }
+
+        .text-content {
+            flex: 1;
+        }
+
+        .task-name {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .task-qty {
+            font-size: 12px;
+            color: #9CA3AF;
+            margin-top: 2px;
+        }
+
+        .check-circle {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #D1D5DB;
+            border-radius: 50%;
+            transition: all 0.2s;
+        }
+
+        .task-card.completed .check-circle {
+            background: var(--primary);
+            border-color: var(--primary);
+            position: relative;
+        }
+
+        .task-card.completed .check-circle::after {
+            content: '✓';
+            color: white;
+            font-size: 14px;
+            position: absolute;
+            left: 4px;
+            top: -1px;
+        }
+
+        .task-card.completed {
+            opacity: 0.6;
+        }
+
+        .task-card.completed .task-name {
+            text-decoration: line-through;
+        }
+
+        /* Floating Button */
+        .fab {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            width: 56px;
+            height: 56px;
+            background: var(--text-main);
+            color: white;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 10px 25px rgba(31, 41, 55, 0.4);
+            cursor: pointer;
+            border: none;
+            transition: transform 0.2s;
+        }
+
+        .fab:hover {
+            transform: scale(1.1) rotate(90deg);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="phone-frame">
+        <header>
+            <div class="header-top">
+                <h1>My List</h1>
+                <div class="profile-pic">MS</div>
+            </div>
+
+            <div class="progress-overview">
+                <div class="category-bubble active">All Items</div>
+                <div class="category-bubble">🥦 Produce</div>
+                <div class="category-bubble">🥛 Dairy</div>
+                <div class="category-bubble">🥩 Meat</div>
+                <div class="category-bubble">🥖 Bakery</div>
+            </div>
+        </header>
+
+        <div class="content-scroll">
+
+            <!-- Category: Produce -->
+            <div class="category-section cat-produce">
+                <div class="cat-header">
+                    <div class="cat-title">🥦 Produce</div>
+                    <div class="cat-count">2 left</div>
+                </div>
+
+                <div class="task-card" onclick="toggle(this)">
+                    <div class="icon-box">🍌</div>
+                    <div class="text-content">
+                        <div class="task-name">Bananas</div>
+                        <div class="task-qty">1 Bunch • Yellow</div>
+                    </div>
+                </div>
+
+                <div class="task-card" onclick="toggle(this)">
+                    <div class="icon-box">🥬</div>
+                    <div class="text-content">
+                        <div class="task-name">Fresh Spinach</div>
+                        <div class="task-qty">2 Bags</div>
+                    </div>
+                    <div class="check-circle"></div>
+                </div>
+            </div>
+
+            <!-- Category: Dairy -->
+            <div class="category-section cat-dairy">
+                <div class="cat-header">
+                    <div class="cat-title">🥛 Dairy & Eggs</div>
+                    <div class="cat-count">1 left</div>
+                </div>
+
+                <div class="task-card completed" onclick="toggle(this)">
+                    <div class="icon-box">🥚</div>
+                    <div class="text-content">
+                        <div class="task-name">Organic Eggs</div>
+                        <div class="task-qty">12 Pack</div>
+                    </div>
+                    <div class="check-circle"></div>
+                </div>
+
+                <div class="task-card" onclick="toggle(this)">
+                    <div class="icon-box">🧀</div>
+                    <div class="text-content">
+                        <div class="task-name">Cheddar Cheese</div>
+                        <div class="task-qty">Block • Sharp</div>
+                    </div>
+                    <div class="check-circle"></div>
+                </div>
+            </div>
+
+            <!-- Category: Pantry -->
+            <div class="category-section cat-pantry">
+                <div class="cat-header">
+                    <div class="cat-title">🥫 Pantry</div>
+                    <div class="cat-count">1 left</div>
+                </div>
+
+                <div class="task-card" onclick="toggle(this)">
+                    <div class="icon-box">🍝</div>
+                    <div class="text-content">
+                        <div class="task-name">Pasta Sauce</div>
+                        <div class="task-qty">Tomato Basil</div>
+                    </div>
+                    <div class="check-circle"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="fab" onclick="alert('Add Item Modal')">+</button>
+    </div>
+
+    <script>
+        function toggle(card) {
+            card.classList.toggle('completed');
+        }
+    </script>
+</body>
+
+</html>
